@@ -6,25 +6,26 @@
 #define LITERAL_NUMBER      0x02
 #define LITERAL_BOOL        0x03
 
-#define TYPE_VOID           0x01
-#define TYPE_NUMBER         0x02
-#define TYPE_BOOL           0x03
-#define TYPE_STRING         0x04
+#define TYPE_VOID           0x04
+#define TYPE_NUMBER         0x05
+#define TYPE_BOOL           0x06
+#define TYPE_STRING         0x07
 
-#define RETURN_TYPE_CALL    0x01
-#define RETURN_TYPE_EXPR    0x02
+#define RETURN_TYPE_CALL    0x08
+#define RETURN_TYPE_EXPR    0x09
+#define RETURN_TYPE_VOID    0x0A
 
-#define EXPR_LITERAL        0x01
-#define EXPR_VARIABLE       0x02
-#define EXPR_BINARY         0x03
+#define EXPR_LITERAL        0x0B
+#define EXPR_VARIABLE       0x0C
+#define EXPR_BINARY         0x0D
 
-#define STMT_ASSIGNMENT     0x01
-#define STMT_IF             0x02
-#define STMT_WHILE          0x03
-#define STMT_BLOCK          0x04
-#define STMT_FUNCTION_DEF   0x05
-#define STMT_FUNCTION_CALL  0x06
-#define STMT_RETURN         0x07
+#define STMT_ASSIGNMENT     0x0E
+#define STMT_IF             0x0F
+#define STMT_WHILE          0x10
+#define STMT_BLOCK          0x11
+#define STMT_FUNCTION_DEF   0x12
+#define STMT_FUNCTION_CALL  0x13
+#define STMT_RETURN         0x14
 
 // --- DECLARAÇÕES ANTECIPADAS ---
 typedef struct AstNodeExpr AstNodeExpr;

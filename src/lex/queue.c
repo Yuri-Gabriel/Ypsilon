@@ -80,5 +80,6 @@ void forEach(Queue* queue, void (*func)(Node* node)) {
 }
 
 void printTokens(Node* node) {
+    if(DEBUG_ON == 0) return;
     printf("\n{ value: '%s' | type: %s }\n", node->value->value, getTypeName(node->value->type));
 }

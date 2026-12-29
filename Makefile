@@ -9,6 +9,12 @@ LDFLAGS=-lm
 
 ALL_DEPS := $(shell find src src/headers -type f \( -name '*.c' -o -name '*.h' \) | sort)
 
+TEST_DIR=tests
+TEST_SRC := $(shell find $(TEST_DIR) -name '*.c' | sort)
+TEST_TARGET=$(BUILD_DIR)/run_tests
+
+SRC_NO_MAIN := $(filter-out src/main.c,$(SRC))
+
 all: $(TARGET)
 
 $(BUILD_DIR):
@@ -44,19 +50,14 @@ define exec
 	@echo "\n\n\e[1;32m=> Test finished in: $(1) <=\e[m\n" 
 endef
 
-test:
-ifeq ($(ARG),variable)
-	$(call exec,variable.y)
-else ifeq ($(ARG),if)
-	$(call exec,if.y)
-else ifeq ($(ARG),while)
-	$(call exec,while.y)
-else ifeq ($(ARG),call_function)
-	$(call exec,call_function.y)
-else ifeq ($(ARG),define_function)
-	$(call exec,define_function.y)
-else
-	@echo "\n\e[1;33mInválid option\e[m"
-	@echo "\e[1;33mTry: make test <name_of_test>\e[m\n"
-endif
+.PHONY: test
+
+$(TEST_TARGET): $(TEST_SRC) $(SRC_NO_MAIN) $(ALL_DEPS) | $(BUILD_DIR)
+	@echo "Compilando testes unitários..."
+	$(CC) $(CFLAGS) $(TEST_SRC) $(SRC_NO_MAIN) -o $(TEST_TARGET) $(LDFLAGS)
+
+test: $(TEST_TARGET)
+	@echo "Executando testes unitários..."
+	./$(TEST_TARGET)
+
 

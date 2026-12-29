@@ -459,7 +459,7 @@ AstNodeStmt* build_ast_return(void) {
     AstNodeStmt* stmt = (AstNodeStmt*) malloc(sizeof(AstNodeStmt));
     stmt->type = STMT_RETURN;
     AstNodeReturn* return_stmt = (AstNodeReturn*) malloc(sizeof(AstNodeReturn));
-    return_stmt->return_type = TYPE_VOID;
+    return_stmt->return_type = RETURN_TYPE_VOID;
 
     if(strcmp(token->value, ";") == 0) {
         debug("Exit: build_ast_return NULL");
